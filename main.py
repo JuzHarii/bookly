@@ -1,6 +1,7 @@
-from fastapi import FastAPI, Header
+from fastapi import FastAPI, status
 from pydantic import BaseModel
 from typing import List
+
 
 app = FastAPI()
 
@@ -76,13 +77,11 @@ class Book(BaseModel):
 async def get_all_books():
     return books
 
-@app.post("/books")
+@app.post("/books", status_code=status.HTTP_201_CREATED)
 async def create_a_book(book_data: Book):
-    books.append(book_data)
-    return {
-        "message": "Added new book",
-        "All Books": books,
-    }
+    new_book = book_data.model_dump()
+    books.append(new_book)
+    return new_book
 
 @app.get("/books/{book_id}")
 async def get_a_book(book_id: int):
