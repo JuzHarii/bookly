@@ -74,7 +74,7 @@ async def get_all_books():
     return books
 
 @app.post("/books")
-async def create_book(book_data: Book):
+async def create_a_book(book_data: Book):
     books.append(book_data)
     return {
         "message": "Added new book",
@@ -82,7 +82,7 @@ async def create_book(book_data: Book):
     }
 
 @app.get("/books/{book_id}")
-async def get_book_by_id(book_id: int):
+async def get_a_book(book_id: int):
     for book in books:
         if book['id'] == book_id:
             return book
@@ -91,7 +91,7 @@ async def get_book_by_id(book_id: int):
     }
 
 @app.patch("/books/{book_id}")
-async def change_book_by_id(book_id: int):
+async def change_a_book(book_id: int):
     for book in books:
         if book['id'] == book_id:
             return book
@@ -100,5 +100,5 @@ async def change_book_by_id(book_id: int):
     }
 
 @app.delete("/books/{book_id}")
-async def delete_book_by_id(book_id: int):
+async def delete_a_book(book_id: int):
     pass
