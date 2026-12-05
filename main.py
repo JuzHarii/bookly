@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Header
 from pydantic import BaseModel
+from typing import List
 
 app = FastAPI()
 
@@ -69,7 +70,9 @@ class Book(BaseModel):
     language: str
 
 
-@app.get("/books")
+# response_model=List[Book]: Tells FastAPI that the /books endpoint will return a JSON array
+# where every item inside must match the Book schema.
+@app.get("/books", response_model=List[Book])
 async def get_all_books():
     return books
 
