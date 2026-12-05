@@ -100,6 +100,10 @@ async def change_a_book(book_id: int):
         "message": "Cannot find book"
     }
 
-@app.delete("/books/{book_id}")
+@app.delete("/books/{book_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_a_book(book_id: int):
-    pass
+    for book in books:
+        if book['id'] == book_id:
+            books.remove(book)
+            return {}
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Book not found')
