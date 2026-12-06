@@ -3,6 +3,8 @@ from src.books.routes import book_router
 
 version = "v1"
 app = FastAPI(
+    title="Bookly",
+    description="A REST API for a book storing service",
     version= version
 )
 
